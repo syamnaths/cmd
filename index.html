@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMD Master - Learn the Command Line</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>CMD Master</h1>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="total-progress"></div>
+                </div>
+            </div>
+            <div class="lessons-list" id="lessons-list">
+                <!-- Lessons will be injected here -->
+            </div>
+        </aside>
+        <main class="main-content">
+            <div class="terminal-window">
+                <div class="terminal-header">
+                    <div class="window-controls">
+                        <span class="control close"></span>
+                        <span class="control minimize"></span>
+                        <span class="control maximize"></span>
+                    </div>
+                    <div class="terminal-title">user@cmd-master: ~</div>
+                </div>
+                <div class="terminal-body" id="terminal-body">
+                    <div class="output" id="terminal-output">
+                        <div class="line">Welcome to CMD Master v1.0.0</div>
+                        <div class="line">Type 'help' to see available commands.</div>
+                        <br>
+                    </div>
+                    <div class="input-line">
+                        <span class="prompt">user@cmd-master:~$</span>
+                        <input type="text" class="cmd-input" id="cmd-input" autocomplete="off" spellcheck="false" autofocus>
+                    </div>
+                </div>
+            </div>
+            <div class="lesson-panel" id="current-lesson-panel">
+                <!-- Current lesson details will be injected here -->
+                <div class="lesson-content">
+                    <h2 id="lesson-title">Select a Lesson</h2>
+                    <p id="lesson-description">Choose a lesson from the sidebar to start learning.</p>
+                    <div class="task-box">
+                        <h3>Task</h3>
+                        <p id="lesson-task">...</p>
+                    </div>
+                    <div class="hint-box hidden" id="lesson-hint-box">
+                        <strong>Hint:</strong> <span id="lesson-hint"></span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

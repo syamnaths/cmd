@@ -1,0 +1,267 @@
+:root {
+    /* Colors */
+    --bg-color: #0d1117;
+    --sidebar-bg: #161b22;
+    --terminal-bg: #0d1117; /* Slightly darker for terminal */
+    --text-primary: #c9d1d9;
+    --text-secondary: #8b949e;
+    --accent-color: #00ff00; /* Matrix Green */
+    --accent-hover: #00cc00;
+    --error-color: #ff5555;
+    --focus-color: #58a6ff;
+    --border-color: #30363d;
+    --glass-bg: rgba(22, 27, 34, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+
+    /* Fonts */
+    --font-mono: 'Fira Code', monospace;
+    --font-sans: 'Inter', sans-serif;
+
+    /* Spacing */
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    height: 100%;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 300px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-md);
+    flex-shrink: 0;
+}
+
+.sidebar-header {
+    margin-bottom: var(--spacing-lg);
+}
+
+.sidebar-header h1 {
+    font-size: 1.5rem;
+    color: var(--focus-color);
+    margin-bottom: var(--spacing-sm);
+}
+
+.progress-bar-container {
+    height: 4px;
+    background-color: var(--border-color);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: var(--accent-color);
+    width: 0%; /* Dynamic */
+    transition: width 0.3s ease;
+}
+
+.lessons-list {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.lesson-item {
+    padding: var(--spacing-sm) var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    border: 1px solid transparent;
+}
+
+.lesson-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.lesson-item.active {
+    background-color: rgba(88, 166, 255, 0.1);
+    border-color: var(--focus-color);
+}
+
+.lesson-item.completed .status-icon {
+    color: var(--accent-color);
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-lg);
+    gap: var(--spacing-lg);
+    background-image: radial-gradient(circle at top right, #1f242e 0%, transparent 40%);
+}
+
+/* Terminal Window */
+.terminal-window {
+    flex: 2;
+    background-color: var(--terminal-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    font-family: var(--font-mono);
+    overflow: hidden;
+}
+
+.terminal-header {
+    background-color: var(--sidebar-bg);
+    padding: var(--spacing-sm) var(--spacing-md);
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.window-controls {
+    display: flex;
+    gap: 6px;
+    margin-right: var(--spacing-md);
+}
+
+.control {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.control.close { background-color: #ff5f56; }
+.control.minimize { background-color: #ffbd2e; }
+.control.maximize { background-color: #27c93f; }
+
+.terminal-title {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    flex: 1;
+    text-align: center;
+    margin-right: 50px; /* Balance controls */
+}
+
+.terminal-body {
+    flex: 1;
+    padding: var(--spacing-md);
+    overflow-y: auto;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.output .line {
+    margin-bottom: 2px;
+    word-break: break-all;
+}
+
+.input-line {
+    display: flex;
+    align-items: center;
+}
+
+.prompt {
+    color: var(--accent-color);
+    margin-right: var(--spacing-sm);
+    white-space: nowrap;
+}
+
+.cmd-input {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    flex: 1;
+    outline: none;
+    caret-color: var(--text-primary);
+}
+
+/* Lesson Panel */
+.lesson-panel {
+    flex: 1;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    padding: var(--spacing-lg);
+    overflow-y: auto;
+}
+
+.lesson-content h2 {
+    color: var(--focus-color);
+    margin-bottom: var(--spacing-sm);
+}
+
+.lesson-content p {
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-md);
+    line-height: 1.6;
+}
+
+.task-box {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: var(--spacing-md);
+    border-radius: 6px;
+    border-left: 3px solid var(--accent-color);
+    margin-bottom: var(--spacing-md);
+}
+
+.task-box h3 {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: var(--spacing-sm);
+    color: var(--accent-color);
+}
+
+.hint-box {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+.hint-box.hidden {
+    display: none;
+}
+
+/* Utilities */
+.text-success { color: var(--accent-color); }
+.text-error { color: var(--error-color); }
+.text-info { color: var(--focus-color); }
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
